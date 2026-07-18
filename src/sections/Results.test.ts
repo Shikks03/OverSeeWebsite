@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { isPlaceholder } from '../components/PaperLink'
 
 const resultsSource = readFileSync(new URL('./Results.tsx', import.meta.url), 'utf8')
 const configSource = readFileSync(new URL('../config/siteConfig.ts', import.meta.url), 'utf8')
@@ -14,12 +15,10 @@ describe('Results counter layout', () => {
 
 describe('Results — obfuscated counter precision', () => {
   it('uses toFixed(2) for the obfuscated counter (not Math.round)', () => {
-    // The format function must produce e.g. "95.56%" not "96%+"
     expect(resultsSource).toContain('(stats.obfuscated * p).toFixed(2)')
   })
 
   it('does NOT use the old Math.round format for obfuscated', () => {
-    // Guard against regression to the old "over 94%" rounding format
     expect(resultsSource).not.toContain('Math.round(stats.obfuscated')
   })
 
@@ -44,23 +43,53 @@ describe('Results — footnote ISO numbers', () => {
   })
 })
 
-describe('PaperLink — placeholder awareness', () => {
+describe('ResearchLinks — placeholder detection', () => {
+  it('isPlaceholder returns true for bracket-wrapped strings', () => {
+    expect(isPlaceholder('[PAPER_URL]')).toBe(true)
+    expect(isPlaceholder('[anything]')).toBe(true)
+  })
+
+  it('isPlaceholder returns false for real URLs', () => {
+    expect(isPlaceholder('https://example.com/paper.pdf')).toBe(false)
+    expect(isPlaceholder('/assets/paper.pdf')).toBe(false)
+  })
+
   it('checks for placeholder bracket to decide which element to render', () => {
-    // The hasPaper guard must check startsWith('[')
     expect(paperLinkSource).toContain("startsWith('[')")
   })
 
-  it('renders a link element when paper is available', () => {
-    expect(paperLinkSource).toContain('Read the full paper')
+  it('renders the IEEE paper link', () => {
+    expect(paperLinkSource).toContain('Read the IEEE paper (PDF)')
   })
 
-  it('renders a muted span when still placeholder', () => {
-    expect(paperLinkSource).toContain('Full paper coming soon.')
+  it('renders the research poster link', () => {
+    expect(paperLinkSource).toContain('Research poster')
   })
 
-  it('siteConfig paperUrl is a placeholder (starts with "[")', () => {
-    // This test MUST pass while paperUrl = '[PAPER_URL]'.
-    // When the real URL is added this test should be REMOVED by the developer.
-    expect(configSource).toContain("paperUrl: '[PAPER_URL]'")
+  it('renders muted span when full thesis is still placeholder', () => {
+    expect(paperLinkSource).toContain('Full thesis coming soon.')
+  })
+
+  it('renders full thesis link text when URL is real', () => {
+    expect(paperLinkSource).toContain('Read the full thesis')
+  })
+})
+
+describe('siteConfig — research shape', () => {
+  it('has ieeePaperPdf pointing to the hosted asset', () => {
+    expect(configSource).toContain("ieeePaperPdf: '/assets/oversee-ieee-paper.pdf'")
+  })
+
+  it('has posterImage pointing to the hosted asset', () => {
+    expect(configSource).toContain("posterImage: '/assets/thesis-poster.png'")
+  })
+
+  it('fullPaperUrl is still a placeholder', () => {
+    // Remove this test when the real full-thesis URL is added
+    expect(configSource).toContain("fullPaperUrl: '[PAPER_URL]'")
+  })
+
+  it('no longer has the old top-level paperUrl field', () => {
+    expect(configSource).not.toContain("paperUrl: '[PAPER_URL]'")
   })
 })

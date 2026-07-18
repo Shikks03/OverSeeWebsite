@@ -9,8 +9,14 @@ export const siteConfig = {
   /** TODO: paste the Google Drive APK share link */
   driveApkUrl: '[DRIVE_APK_URL]',
 
-  /** TODO: link to the final published paper (Drive/DOI) — placeholder until the final version is ready */
-  paperUrl: '[PAPER_URL]',
+  research: {
+    /** IEEE short paper — final, hosted locally */
+    ieeePaperPdf: '/assets/oversee-ieee-paper.pdf',
+    /** Student Research Colloquium 2026 poster */
+    posterImage: '/assets/thesis-poster.png',
+    /** TODO: link to the full thesis paper when it's finalized — placeholder until then */
+    fullPaperUrl: '[PAPER_URL]',
+  },
 
   /** TODO: fill in once the APK is finalized */
   apkRequirements: {

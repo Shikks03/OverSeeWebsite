@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ShieldCheck } from 'lucide-react'
 import { siteConfig } from '../config/siteConfig'
 import { useMotion } from '../motion/MotionProvider'
-import { PaperLink } from '../components/PaperLink'
+import { ResearchLinks } from '../components/PaperLink'
 
 const LINKS = [
   { label: 'How it works', target: '#how-it-works' },
@@ -95,7 +95,7 @@ export function Footer() {
           <p className="mt-1.5 max-w-3xl text-xs italic leading-relaxed text-ink-soft/80">
             "{siteConfig.thesisTitle}"
           </p>
-          <PaperLink className="mt-2 block text-xs" />
+          <ResearchLinks className="mt-2 text-xs" />
         </div>
       </div>
     </footer>

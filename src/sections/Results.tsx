@@ -4,7 +4,7 @@ import { useGSAP } from '@gsap/react'
 import { siteConfig } from '../config/siteConfig'
 import { useMotion } from '../motion/MotionProvider'
 import { EASE } from '../motion/eases'
-import { PaperLink } from '../components/PaperLink'
+import { ResearchLinks } from '../components/PaperLink'
 
 interface Stat {
   id: string
@@ -100,9 +100,9 @@ export function Results() {
           Validated in a formal research study at {siteConfig.institution} — 160 detection test
           cases across Facebook and Instagram, and all eight ISO/IEC 25010 quality characteristics
           passed ({siteConfig.iso.cpu} average CPU, {siteConfig.iso.ram} RAM,{' '}
-          {siteConfig.iso.battery} battery on the child's device).{' '}
-          <PaperLink />
+          {siteConfig.iso.battery} battery on the child's device).
         </p>
+        <ResearchLinks className="mt-3" />
       </div>
     </section>
   )
