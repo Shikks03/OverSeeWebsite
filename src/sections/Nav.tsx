@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react'
 import { Menu, X, ShieldCheck } from 'lucide-react'
 import { siteConfig } from '../config/siteConfig'
 import { useMotion } from '../motion/MotionProvider'
+import { paperHref } from '../components/PaperLink'
 
 const LINKS = [
   { label: 'How it works', target: '#how-it-works' },
   { label: 'Demo', target: '#demo' },
   { label: 'Results', target: '#results' },
-  { label: 'Download', target: '#download' },
 ]
 
 function Wordmark() {
@@ -92,6 +92,14 @@ export function Nav() {
             </a>
           ))}
           <a
+            href={paperHref()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+          >
+            Research
+          </a>
+          <a
             href={siteConfig.driveApkUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -126,6 +134,14 @@ export function Nav() {
               {l.label}
             </a>
           ))}
+          <a
+            href={paperHref()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block border-b border-hairline py-3.5 text-base font-medium text-ink"
+          >
+            Research
+          </a>
           <a
             href={siteConfig.driveApkUrl}
             target="_blank"

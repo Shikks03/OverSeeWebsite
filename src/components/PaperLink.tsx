@@ -9,6 +9,16 @@ export function isPlaceholder(url: string): boolean {
 }
 
 /**
+ * Returns the best available URL for the research paper.
+ * Prefers the full thesis URL; falls back to the locally-hosted IEEE PDF when
+ * the full paper URL is still a placeholder.
+ */
+export function paperHref(): string {
+  const { research } = siteConfig
+  return isPlaceholder(research.fullPaperUrl) ? research.ieeePaperPdf : research.fullPaperUrl
+}
+
+/**
  * Inline row of research artifact links.
  * Items are separated by a middot and the full-thesis slot is placeholder-aware.
  *
