@@ -73,6 +73,25 @@ const scrollAndSettle = async (page, y, ms = 900) => {
   }
   await page.screenshot({ path: `${OUT}/06-demo.png` })
 
+  // demo-video strip — scroll into view, wait for reveal, screenshot placeholder state
+  await page.locator('#demo-video').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(1200)
+  await page.screenshot({ path: `${OUT}/06b-video.png` })
+  const videoStrip = await page.evaluate(() => {
+    const el = document.getElementById('demo-video')
+    if (!el) return { found: false }
+    const rect = el.getBoundingClientRect()
+    const resultsEl = document.getElementById('results')
+    const resultsRect = resultsEl ? resultsEl.getBoundingClientRect() : null
+    return {
+      found: true,
+      stripBottom: rect.bottom,
+      resultsTop: resultsRect ? resultsRect.top : null,
+      stripAboveResults: resultsRect ? rect.top < resultsRect.top : null,
+    }
+  })
+  console.log('VIDEO_STRIP', JSON.stringify(videoStrip))
+
   // results + download + team + footer
   await scrollAndSettle(page, metrics.docHeight, 1600)
   await page.screenshot({ path: `${OUT}/07-footer.png` })

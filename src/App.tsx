@@ -10,6 +10,7 @@ import { Pipeline } from './sections/Pipeline'
 import { PrivacyTurn } from './sections/PrivacyTurn'
 import { Dashboard } from './sections/Dashboard'
 import { DemoWidget } from './sections/DemoWidget'
+import { DemoVideo } from './sections/DemoVideo'
 import { Results } from './sections/Results'
 import { Download } from './sections/Download'
 import { Team } from './sections/Team'
@@ -31,6 +32,7 @@ export default function App() {
           <PrivacyTurn />
           <Dashboard />
           <DemoWidget />
+          <DemoVideo />
           <Results />
           <Download />
           <Team />
