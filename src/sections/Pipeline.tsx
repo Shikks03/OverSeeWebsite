@@ -67,6 +67,10 @@ export function Pipeline() {
           onUpdate: (self) => {
             const beat = Math.min(3, Math.floor(self.progress * 4))
             dots.forEach((d, i) => d.classList.toggle('beat-active', i === beat))
+            // Freeze feed idle animations after the shutter flash (scrub-reversible).
+            // Flash peaks at timeline ~0.15/6 ≈ progress 0.025; freeze slightly after.
+            const feedEl = beatsLayerEl?.querySelector<HTMLElement>('.pp-feed')
+            feedEl?.classList.toggle('feed-frozen', self.progress > 0.04)
           },
         },
       })
@@ -175,24 +179,30 @@ export function Pipeline() {
             </div>
             {/* the persistent phone floats here (fixed, centered) */}
             <div aria-hidden />
-            <div aria-hidden />
+            {/* beat tracker — right column, aria-hidden (duplicates captions semantically) */}
+            <div aria-hidden className="ml-10 flex flex-col justify-center gap-5">
+              {BEATS.map((b, i) => (
+                <div
+                  key={b.n}
+                  data-beat-dot
+                  className={`beat-tracker-row flex flex-col gap-1.5${i === 0 ? ' beat-active' : ''}`}
+                >
+                  <div className="flex items-baseline gap-2">
+                    <span className="beat-tracker-num text-[13px] font-bold tabular-nums">
+                      {b.n}
+                    </span>
+                    <span className="text-[12px] font-semibold tracking-wide">{b.title}</span>
+                  </div>
+                  <div className="beat-tracker-bar" />
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* header + progress */}
           <p className="absolute left-1/2 top-10 -translate-x-1/2 text-sm font-semibold tracking-wide text-white/50">
             How it works
           </p>
-          <div className="absolute bottom-10 left-1/2 flex -translate-x-1/2 items-center gap-2.5">
-            {BEATS.map((b, i) => (
-              <span
-                key={b.n}
-                data-beat-dot
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  i === 0 ? 'beat-active' : ''
-                } beat-dot`}
-              />
-            ))}
-          </div>
         </div>
       ) : (
         <div className="mx-auto max-w-3xl px-5 py-24 sm:px-8">

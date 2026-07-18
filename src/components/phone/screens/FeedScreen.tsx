@@ -1,11 +1,31 @@
+import { useEffect, useState } from 'react'
 import { Heart, MessageCircle, Repeat2, Search } from 'lucide-react'
+
+interface FeedScreenProps {
+  /** When true: like-counter interval runs. Must be false in staticBeat cards. */
+  live?: boolean
+}
 
 /**
  * A live-looking social feed. Lines the OCR beat "reads" are tagged with
  * `data-ocr` — the OCR overlay measures them at runtime so its boxes always
  * snap exactly around real text.
+ *
+ * `live` gates the JS like-counter interval. CSS idle animations (.feed-like-icon,
+ * .feed-typing-dot) are automatically paused when Pipeline adds `feed-frozen` to
+ * the .pp-feed wrapper, and killed globally under .reduce-motion.
  */
-export function FeedScreen() {
+export function FeedScreen({ live = false }: FeedScreenProps) {
+  const [likeCount, setLikeCount] = useState(128)
+
+  useEffect(() => {
+    if (!live) return
+    const id = setInterval(() => {
+      setLikeCount((n) => (n >= 133 ? 128 : n + 1))
+    }, 2500)
+    return () => clearInterval(id)
+  }, [live])
+
   return (
     <div className="flex h-full w-full flex-col bg-white pt-10 text-ink">
       <div className="flex items-center justify-between border-b border-hairline px-4 pb-2">
@@ -30,9 +50,20 @@ export function FeedScreen() {
           <span data-ocr>bwisit na wifi hahaha</span>
         </p>
         <div className="mt-2.5 flex gap-6 text-ink-soft">
-          <Heart className="h-3.5 w-3.5" aria-hidden />
+          <span className="flex items-center gap-1">
+            <Heart className="feed-like-icon h-3.5 w-3.5" aria-hidden />
+            {/* fixed-width tabular-nums so the counter never shifts layout */}
+            <span className="w-[2ch] text-[10px] tabular-nums leading-none">{likeCount}</span>
+          </span>
           <MessageCircle className="h-3.5 w-3.5" aria-hidden />
           <Repeat2 className="h-3.5 w-3.5" aria-hidden />
+        </div>
+        {/* typing indicator — fixed-height row, layout-neutral */}
+        <div className="mt-1.5 flex h-4 items-center gap-0.5">
+          <span className="text-[9px] text-ink-soft/60">kc.gaming typing</span>
+          <span className="feed-typing-dot ml-0.5 h-1 w-1 rounded-full bg-ink-soft/60" />
+          <span className="feed-typing-dot h-1 w-1 rounded-full bg-ink-soft/60" />
+          <span className="feed-typing-dot h-1 w-1 rounded-full bg-ink-soft/60" />
         </div>
       </article>
 

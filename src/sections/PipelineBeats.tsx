@@ -87,7 +87,7 @@ export function PipelineScreens({
         className="pp-feed absolute inset-0"
         style={{ ...layer([1, 2], SHOWN), ...feedDim }}
       >
-        <FeedScreen />
+        <FeedScreen live={!isStatic} />
       </div>
 
       {/* shutter flash */}

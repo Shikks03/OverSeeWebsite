@@ -100,14 +100,32 @@ h3 {
   }
 }
 
-/* Pipeline progress dots */
-.beat-dot {
-  width: 22px;
-  background-color: rgba(255, 255, 255, 0.18);
+/* Pipeline beat tracker (right column) */
+.beat-tracker-row {
+  color: rgba(255, 255, 255, 0.35);
+  transition: color 300ms ease;
 }
-.beat-dot.beat-active {
-  width: 46px;
+.beat-tracker-row.beat-active {
+  color: white;
+}
+.beat-tracker-num {
+  color: inherit;
+  transition: color 300ms ease;
+}
+.beat-tracker-row.beat-active .beat-tracker-num {
+  color: var(--color-brand-blue-light);
+}
+.beat-tracker-bar {
+  height: 2px;
+  width: 48px;
   background-image: var(--brand-gradient);
+  border-radius: 1px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 350ms ease;
+}
+.beat-tracker-row.beat-active .beat-tracker-bar {
+  transform: scaleX(1);
 }
 
 /* Problem-section marks: transparent until GSAP lights them up; when motion
@@ -160,6 +178,37 @@ mark[data-sev] {
   50% {
     transform: translateY(-8px);
   }
+}
+
+/* Feed idle animations (Beat 1) — killed globally under .reduce-motion */
+@keyframes like-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+@keyframes typing-blink {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+.feed-like-icon {
+  animation: like-pulse 2.5s ease-in-out infinite;
+}
+
+.feed-typing-dot {
+  animation: typing-blink 1.2s ease-in-out infinite;
+}
+.feed-typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.feed-typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Scrub-reversible freeze: toggled on .pp-feed wrapper by Pipeline onUpdate */
+.feed-frozen .feed-like-icon,
+.feed-frozen .feed-typing-dot {
+  animation-play-state: paused;
 }
 
 /* Scroll cue */

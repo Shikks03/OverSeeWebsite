@@ -12,13 +12,17 @@ const SEV_COLOR: Record<string, string> = {
 }
 
 const EXAMPLES = ['sh1t', 'f*ck', 'g@go', 's h i t', 'kite']
+const STATIC_PLACEHOLDER = 'try sh1t, f*ck, or g@go…'
 
 /** Type a word, watch it get caught and scored — the "it actually works" moment. */
 export function DemoWidget() {
   const { motionOK } = useMotion()
   const [input, setInput] = useState('')
   const [result, setResult] = useState<Detection | null>(null)
+  const [placeholder, setPlaceholder] = useState(STATIC_PLACEHOLDER)
+  const [focused, setFocused] = useState(false)
   const resultRef = useRef<HTMLDivElement>(null)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     if (!input.trim()) {
@@ -38,6 +42,50 @@ export function DemoWidget() {
       { scale: 1, autoAlpha: 1, duration: 0.25, ease: 'power2.out' },
     )
   }, [result, motionOK])
+
+  // Typewriter placeholder — only when motionOK, unfocused, and no user input.
+  useEffect(() => {
+    if (!motionOK || focused || input.length > 0) {
+      setPlaceholder(STATIC_PLACEHOLDER)
+      return
+    }
+
+    let cancelled = false
+    let wordIdx = 0
+
+    function schedule(fn: () => void, ms: number) {
+      timerRef.current = setTimeout(() => {
+        if (!cancelled) fn()
+      }, ms)
+    }
+
+    function typeWord(word: string, charIdx: number) {
+      setPlaceholder(word.slice(0, charIdx))
+      if (charIdx < word.length) {
+        schedule(() => typeWord(word, charIdx + 1), 95)
+      } else {
+        schedule(() => deleteWord(word, word.length), 1600)
+      }
+    }
+
+    function deleteWord(word: string, charIdx: number) {
+      setPlaceholder(word.slice(0, charIdx))
+      if (charIdx > 0) {
+        schedule(() => deleteWord(word, charIdx - 1), 45)
+      } else {
+        wordIdx = (wordIdx + 1) % EXAMPLES.length
+        schedule(() => typeWord(EXAMPLES[wordIdx], 0), 200)
+      }
+    }
+
+    typeWord(EXAMPLES[wordIdx], 0)
+
+    return () => {
+      cancelled = true
+      if (timerRef.current) clearTimeout(timerRef.current)
+      setPlaceholder(STATIC_PLACEHOLDER)
+    }
+  }, [motionOK, focused, input])
 
   return (
     <section id="demo" className="relative px-5 py-28 sm:px-8" aria-label="Live demo">
@@ -59,7 +107,9 @@ export function DemoWidget() {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="try sh1t, f*ck, or g@go…"
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+            placeholder={placeholder}
             autoComplete="off"
             spellCheck={false}
             maxLength={40}
@@ -93,7 +143,7 @@ export function DemoWidget() {
                       <span className="font-mono font-semibold text-brand-blue-light">
                         {result.normalized}
                       </span>{' '}
-                      → matched <span className="font-bold text-white">“{result.term}”</span>
+                      → matched <span className="font-bold text-white">"{result.term}"</span>
                     </p>
                     <span
                       className="ml-auto rounded-full px-3.5 py-1.5 text-sm font-bold text-white"
