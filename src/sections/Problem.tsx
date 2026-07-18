@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { useMotion } from '../motion/MotionProvider'
 import { useBackgroundZone, BG } from '../components/BackgroundLayer'
+import { siteConfig } from '../config/siteConfig'
 
 const SEV_COLOR: Record<string, string> = {
   low: '#5BCBFF',
@@ -37,9 +38,11 @@ function Msg({
 
 export function Problem() {
   const sectionRef = useRef<HTMLElement>(null)
+  const statsRef = useRef<HTMLDivElement>(null)
   const { motionOK } = useMotion()
   useBackgroundZone(sectionRef, BG.cream, BG.navyDeeper, { start: 'top 85%', end: 'top 30%' })
 
+  // Severity-color reveal on disguised words (existing)
   useGSAP(
     () => {
       if (!motionOK || !sectionRef.current) return
@@ -67,6 +70,27 @@ export function Problem() {
     { dependencies: [motionOK], revertOnUpdate: true, scope: sectionRef },
   )
 
+  // One-shot fade-up reveal for the citation stats block
+  useGSAP(
+    () => {
+      if (!motionOK || !statsRef.current) return
+      gsap.from(statsRef.current, {
+        autoAlpha: 0,
+        y: 24,
+        duration: 0.7,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: statsRef.current,
+          start: 'top 80%',
+          once: true,
+        },
+      })
+    },
+    { dependencies: [motionOK], revertOnUpdate: true, scope: statsRef },
+  )
+
+  const { fbAccounts, onlineRisks } = siteConfig.problemStats
+
   return (
     <section
       id="problem"
@@ -75,11 +99,43 @@ export function Problem() {
     >
       <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div>
-          <h2 className="font-display text-[clamp(2rem,4.2vw,3.2rem)] font-medium leading-[1.12] text-white">
+          {/* Big-number emotional stats — cited from verified external sources */}
+          <div ref={statsRef} className="mb-10 space-y-6">
+            {/* Primary stat: 73.2% */}
+            <div>
+              <p
+                className="font-display font-medium leading-none text-brand-blue-light"
+                style={{ fontSize: 'clamp(3rem,6vw,4.5rem)' }}
+              >
+                {fbAccounts.value}
+              </p>
+              <p className="mt-2 max-w-[34ch] text-base leading-snug text-white/85">
+                {fbAccounts.text}
+              </p>
+              <p className="mt-1.5 text-xs text-white/40">{fbAccounts.source}</p>
+            </div>
+
+            {/* Secondary stat: nearly 70% */}
+            <div>
+              <p
+                className="font-display font-medium leading-none text-white/80"
+                style={{ fontSize: 'clamp(2rem,3.8vw,3rem)' }}
+              >
+                {onlineRisks.prefix}{' '}
+                <span className="text-white">{onlineRisks.value}</span>
+              </p>
+              <p className="mt-2 max-w-[34ch] text-sm leading-snug text-white/75">
+                {onlineRisks.text}
+              </p>
+              <p className="mt-1.5 text-xs text-white/40">{onlineRisks.source}</p>
+            </div>
+          </div>
+
+          <h2 className="font-display text-[clamp(1.6rem,3.2vw,2.5rem)] font-medium leading-[1.12] text-white">
             Keyword filters miss what kids actually type.
           </h2>
           <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-white/60">
-            A standard filter catches <em className="not-italic text-white/85">“shit.”</em> It
+            A standard filter catches <em className="not-italic text-white/85">"shit."</em> It
             doesn't catch <span className="text-white/85">sh1t</span>,{' '}
             <span className="text-white/85">s&nbsp;h&nbsp;i&nbsp;t</span>, or the Filipino
             variants kids actually use.

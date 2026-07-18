@@ -4,6 +4,7 @@ import { useGSAP } from '@gsap/react'
 import { siteConfig } from '../config/siteConfig'
 import { useMotion } from '../motion/MotionProvider'
 import { EASE } from '../motion/eases'
+import { PaperLink } from '../components/PaperLink'
 
 interface Stat {
   id: string
@@ -23,15 +24,15 @@ const STATS: Stat[] = [
   },
   {
     id: 'obfuscated',
-    format: (p) => `${Math.round(stats.obfuscated * p)}%+`,
-    final: `${stats.obfuscated}%+`,
-    label: 'extraction on obfuscated, stylized text',
+    format: (p) => `${(stats.obfuscated * p).toFixed(2)}%`,
+    final: `${stats.obfuscated}%`,
+    label: 'extraction accuracy on obfuscated, stylized text — 180 test cases',
   },
   {
     id: 'eval',
     format: (p) => `${(stats.evalLow * p).toFixed(2)}–${(stats.evalHigh * p).toFixed(2)}`,
     final: `${stats.evalLow}–${stats.evalHigh}`,
-    label: 'user evaluation — “Strongly Agree”',
+    label: 'user evaluation by 45 IT professionals & guardians — "Strongly Agree"',
   },
   {
     id: 'ocr',
@@ -86,7 +87,8 @@ export function Results() {
               </dt>
               <dd
                 data-counter={s.id}
-                className="order-1 font-display text-[clamp(2.6rem,5vw,3.9rem)] font-medium leading-none tracking-tight text-ink tabular-nums"
+                style={{ minWidth: `${s.final.length}ch` }}
+                className="order-1 inline-block whitespace-nowrap font-display text-[clamp(2.6rem,5vw,3.9rem)] font-medium leading-none tracking-tight text-ink tabular-nums"
               >
                 {s.final}
               </dd>
@@ -95,8 +97,11 @@ export function Results() {
         </dl>
 
         <p className="mt-16 max-w-2xl text-sm leading-relaxed text-ink-soft">
-          Validated in a formal research study at {siteConfig.institution}. ISO-based testing also
-          confirmed low computational overhead and low battery usage on the child's device.
+          Validated in a formal research study at {siteConfig.institution} — 160 detection test
+          cases across Facebook and Instagram, and all eight ISO/IEC 25010 quality characteristics
+          passed ({siteConfig.iso.cpu} average CPU, {siteConfig.iso.ram} RAM,{' '}
+          {siteConfig.iso.battery} battery on the child's device).{' '}
+          <PaperLink />
         </p>
       </div>
     </section>

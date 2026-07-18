@@ -80,7 +80,7 @@ export function PrivacyTurn() {
     <section ref={sectionRef} className="relative px-5 py-32 sm:px-8" aria-label="Privacy">
       <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
         {/* the captured still, dissolving */}
-        <div className="relative h-44 w-40">
+        <div className="relative h-64 w-60">
           <div
             data-privacy-shot
             className="absolute inset-0 overflow-hidden rounded-2xl border border-hairline bg-white shadow-[0_24px_60px_-24px_rgba(28,43,51,0.35)]"
@@ -133,6 +133,12 @@ export function PrivacyTurn() {
           </div>
         ))}
       </div>
+
+      {/* Compliance note */}
+      <p className="mx-auto mt-12 max-w-prose text-center text-sm text-ink-soft">
+        Security testing confirmed zero permanent raw screenshots on the device — designed for
+        compliance with the Philippine Data Privacy Act (RA 10173).
+      </p>
     </section>
   )
 }
