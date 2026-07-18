@@ -4,3 +4,26 @@ verify-out
 dist-ssr
 *.local
 .DS_Store
+
+# Planning artifacts
+plans/
+**/plans/
+.planning/
+*superpowersplans/
+
+# AI coding assistants and local agent state
+.agents/
+.claude/
+.codex/
+.cursor/
+.aider/
+.continue/
+.impeccable/
+
+# AI assistant instructions and local rules
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursorrules
+.cursorignore
+.aider.conf.yml
