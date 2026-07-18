@@ -56,10 +56,21 @@ const SHOWN: CSSProperties = { opacity: 1, visibility: 'visible' }
  * Pipeline's GSAP timeline drives them. With `staticBeat`, renders that
  * beat's END state for the stacked mobile / reduced-motion fallback.
  */
-export function PipelineScreens({ staticBeat }: { staticBeat?: 1 | 2 | 3 | 4 }) {
+export function PipelineScreens({
+  staticBeat,
+  onBoxesReady,
+}: {
+  staticBeat?: 1 | 2 | 3 | 4
+  /** Fired once the measured OCR boxes are in the DOM — the pinned timeline rebuilds to pick them up. */
+  onBoxesReady?: () => void
+}) {
   const rootRef = useRef<HTMLDivElement>(null)
   const boxes = useOcrBoxes(rootRef)
   const isStatic = staticBeat !== undefined
+
+  useLayoutEffect(() => {
+    if (boxes.length > 0) onBoxesReady?.()
+  }, [boxes.length, onBoxesReady])
 
   // Per-layer style resolution for static mode; animated mode leaves GSAP in charge.
   const layer = (visibleIn: number[], animatedDefault: CSSProperties = HIDDEN): CSSProperties =>
@@ -125,7 +136,7 @@ export function PipelineScreens({ staticBeat }: { staticBeat?: 1 | 2 | 3 | 4 }) 
         <p className="mt-1 text-[10px] leading-snug text-ink-soft">
           Levenshtein compares the disguised word to known terms.
         </p>
-        <div className="mt-8 flex flex-1 flex-col items-center">
+        <div className="flex flex-1 flex-col items-center justify-center pb-16">
           <div className="flex w-full items-center justify-center gap-6">
             <span
               className="pp-flagged rounded-xl border-2 px-4 py-2.5 text-[19px] font-bold tracking-wide text-ink"

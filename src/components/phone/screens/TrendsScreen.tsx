@@ -29,7 +29,7 @@ export function TrendsScreen() {
           {SERIES.map((d) => {
             const total = d.low + d.mid + d.high
             return (
-              <div key={d.day} className="flex flex-1 flex-col justify-end gap-[2px]">
+              <div key={d.day} className="flex h-full flex-1 flex-col justify-end gap-[2px]">
                 {d.high > 0 && (
                   <div
                     className="rounded-sm"
