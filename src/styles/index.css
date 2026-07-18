@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand blue (from logo gradient) */
+  --color-brand-blue: #5BCBFF;
+  --color-brand-blue-light: #88E1FF;
+  --color-brand-blue-mid: #6DD4FF;
+
+  /* Deep "protective" blue */
+  --color-navy-deep: #0F3A52;
+  --color-navy-deeper: #0A2A3D;
+  --color-navy-soft: #14496B;
+
+  /* Warm canvas + neutrals */
+  --color-cream: #FBF9F6;
+  --color-cream-warm: #F4EFE9;
+  --color-ink: #1C2B33;
+  --color-ink-soft: #4A5A63;
+  --color-hairline: #E7E0D8;
+
+  /* Accessible blue for text/links on cream (brand blue is fill-only) */
+  --color-blue-text: #0E6E9E;
+
+  /* Severity scale — ONLY where severity is the subject */
+  --color-sev-low: #5BCBFF;
+  --color-sev-mid: #F4B740;
+  --color-sev-high: #E8663C;
+  --color-sev-severe: #D8352A;
+
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Sentient", Georgia, "Times New Roman", serif;
+}
+
+:root {
+  --brand-gradient: linear-gradient(135deg, #5bcbff 0%, #88e1ff 100%);
+}
+
+html {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  scroll-behavior: auto; /* Lenis owns smooth scrolling; reduced-motion stays instant */
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background-color: var(--color-brand-blue-light);
+  color: var(--color-navy-deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-blue-text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.bg-brand-gradient {
+  background-image: var(--brand-gradient);
+}
+
+/* ---- Reduced motion (OS preference OR manual footer toggle) ---------- */
+/* When motion is off, dark sections carry their own static backgrounds
+   because the scroll-interpolated background layer is disabled. */
+.reduce-motion .dark-static {
+  background-color: var(--color-navy-deeper);
+}
+.reduce-motion .dark-static-deep {
+  background-color: var(--color-navy-deep);
+}
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark-static {
+    background-color: var(--color-navy-deeper);
+  }
+  .dark-static-deep {
+    background-color: var(--color-navy-deep);
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Pipeline progress dots */
+.beat-dot {
+  width: 22px;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+.beat-dot.beat-active {
+  width: 46px;
+  background-image: var(--brand-gradient);
+}
+
+/* Problem-section marks: transparent until GSAP lights them up; when motion
+   is off they render pre-lit so the point still lands. */
+mark[data-sev] {
+  background: transparent;
+  color: inherit;
+}
+.reduce-motion mark[data-sev='low'] {
+  color: var(--color-sev-low);
+  border-color: var(--color-sev-low);
+}
+.reduce-motion mark[data-sev='mid'] {
+  color: var(--color-sev-mid);
+  border-color: var(--color-sev-mid);
+}
+.reduce-motion mark[data-sev='high'] {
+  color: var(--color-sev-high);
+  border-color: var(--color-sev-high);
+}
+.reduce-motion mark[data-sev='severe'] {
+  color: var(--color-sev-severe);
+  border-color: var(--color-sev-severe);
+}
+@media (prefers-reduced-motion: reduce) {
+  mark[data-sev='low'] {
+    color: var(--color-sev-low);
+    border-color: var(--color-sev-low);
+  }
+  mark[data-sev='mid'] {
+    color: var(--color-sev-mid);
+    border-color: var(--color-sev-mid);
+  }
+  mark[data-sev='high'] {
+    color: var(--color-sev-high);
+    border-color: var(--color-sev-high);
+  }
+  mark[data-sev='severe'] {
+    color: var(--color-sev-severe);
+    border-color: var(--color-sev-severe);
+  }
+}
+
+/* Gentle idle bob for the hero phone (CSS so it needs no JS ticker) */
+@keyframes phone-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Scroll cue */
+@keyframes cue-drop {
+  0% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
