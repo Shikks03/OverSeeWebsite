@@ -13,6 +13,7 @@ import { useGSAP } from '@gsap/react'
 import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
+if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__ST = ScrollTrigger
 
 const STORAGE_KEY = 'oversee-reduced-motion'
 

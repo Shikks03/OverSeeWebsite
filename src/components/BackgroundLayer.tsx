@@ -49,6 +49,7 @@ export function useBackgroundZone(
             start: options?.start ?? 'top 80%',
             end: options?.end ?? 'top 25%',
             scrub: true,
+            invalidateOnRefresh: true,
           },
         },
       )

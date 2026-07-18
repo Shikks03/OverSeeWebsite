@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { useMotion } from '../motion/MotionProvider'
 import { usePhoneJourney } from '../components/phone/PhoneJourneyContext'
@@ -19,6 +20,7 @@ export function Pipeline() {
   const { journeyOK, motionOK } = useMotion()
   const { setPipelineEl, beatsLayerEl } = usePhoneJourney()
   const sectionRef = useRef<HTMLElement>(null)
+  const [boxesReady, setBoxesReady] = useState(false)
   const pinned = journeyOK && beatsLayerEl !== null
 
   useBackgroundZone(sectionRef, BG.navyDeeper, BG.navyDeep, { start: 'top 90%', end: 'top 40%' })
@@ -118,8 +120,15 @@ export function Pipeline() {
       )
       tl.to(one('.pp-note'), { autoAlpha: 1, y: 0, duration: 0.3 }, 5.3)
       tl.to({}, { duration: 0.5 }, 5.5) // end hold so Score stays readable before release
+
+      // The pin adds 400vh of scroll distance. Triggers created before this
+      // (background zones, phone journey phases) computed their positions
+      // without it. sort() puts the pin trigger first in processing order so
+      // refresh() propagates the spacer offset to all downstream triggers.
+      ScrollTrigger.sort()
+      ScrollTrigger.refresh()
     },
-    { dependencies: [pinned, beatsLayerEl], revertOnUpdate: true, scope: sectionRef },
+    { dependencies: [pinned, beatsLayerEl, boxesReady], revertOnUpdate: true, scope: sectionRef },
   )
 
   // Stacked fallback reveals (touch / reduced motion — skip entirely when reduced).
@@ -216,7 +225,9 @@ export function Pipeline() {
       )}
 
       {/* beats render inside the persistent phone while pinned */}
-      {pinned && beatsLayerEl && createPortal(<PipelineScreens />, beatsLayerEl)}
+      {pinned &&
+        beatsLayerEl &&
+        createPortal(<PipelineScreens onBoxesReady={() => setBoxesReady(true)} />, beatsLayerEl)}
     </section>
   )
 }
