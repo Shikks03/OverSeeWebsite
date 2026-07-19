@@ -12,6 +12,7 @@ import { Dashboard } from './sections/Dashboard'
 import { DemoWidget } from './sections/DemoWidget'
 import { DemoVideo } from './sections/DemoVideo'
 import { Results } from './sections/Results'
+import { Research } from './sections/Research'
 import { Download } from './sections/Download'
 import { Team } from './sections/Team'
 import { Footer } from './sections/Footer'
@@ -34,6 +35,7 @@ export default function App() {
           <DemoWidget />
           <DemoVideo />
           <Results />
+          <Research />
           <Download />
           <Team />
         </main>
