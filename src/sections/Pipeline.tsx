@@ -64,6 +64,12 @@ export function Pipeline() {
           scrub: 1,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          snap: {
+            snapTo: [0, 0.2, 0.46, 0.74, 0.98],
+            duration: { min: 0.15, max: 0.5 },
+            delay: 0.05,
+            ease: 'power1.inOut',
+          },
           onUpdate: (self) => {
             const beat = Math.min(3, Math.floor(self.progress * 4))
             dots.forEach((d, i) => d.classList.toggle('beat-active', i === beat))
@@ -210,12 +216,15 @@ export function Pipeline() {
           <h2 className="mt-3 font-display text-[clamp(1.9rem,4vw,2.7rem)] font-medium leading-tight text-white">
             Four steps, on the device itself.
           </h2>
-          <div className="mt-12 space-y-10">
+          <div
+            data-lenis-prevent
+            className="mt-12 flex max-h-[80vh] snap-y snap-mandatory flex-col gap-10 overflow-y-auto pb-10 [scroll-padding-top:1rem] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
             {BEATS.map((b) => (
               <div
                 key={b.n}
                 data-beat-card
-                className="flex flex-col items-center gap-7 rounded-3xl bg-navy-soft/50 p-7 sm:flex-row sm:items-start sm:gap-9 sm:p-9"
+                className="flex shrink-0 snap-start snap-always flex-col items-center gap-7 rounded-3xl bg-navy-soft/50 p-7 sm:flex-row sm:items-start sm:gap-9 sm:p-9"
               >
                 <ScaledPhone width={190} className="shrink-0">
                   <PipelineScreens staticBeat={b.n} />
