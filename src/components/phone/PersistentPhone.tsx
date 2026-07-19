@@ -88,7 +88,9 @@ export function PersistentPhone() {
           scale: () => heroCenter().scale,
         },
         {
+          x: () => heroCenter().x,
           y: () => heroCenter().yDoc - heroSection.offsetHeight,
+          scale: () => heroCenter().scale,
           ease: 'none',
           scrollTrigger: {
             trigger: heroSection,
@@ -114,6 +116,7 @@ export function PersistentPhone() {
         root,
         { x: () => vw() / 2, y: () => -PHONE_H * 0.55, scale: 0.85 },
         {
+          x: () => vw() / 2,
           y: () => vh() / 2,
           scale: pipeScale,
           ease: EASE.scrub,

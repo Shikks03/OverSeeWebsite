@@ -6,8 +6,8 @@
  */
 
 export const siteConfig = {
-  /** TODO: paste the Google Drive APK share link */
-  driveApkUrl: '[DRIVE_APK_URL]',
+  /** Google Drive share link for the OverSee APK (anyone-with-link) */
+  driveApkUrl: 'https://drive.google.com/file/d/1swehZ6y_iH85ONg6G1hGcE7NViUqD-bJ/view?usp=sharing',
 
   research: {
     /** IEEE short paper — final, hosted locally */
@@ -16,13 +16,29 @@ export const siteConfig = {
     posterImage: '/assets/thesis-poster.png',
     /** TODO: link to the full thesis paper when it's finalized — placeholder until then */
     fullPaperUrl: '[PAPER_URL]',
+    /** Structured authorship for machine-generated citations — see src/lib/citations.ts */
+    citation: {
+      authors: [
+        { given: 'Shikkari Jerard', middle: 'I.', family: 'Ipil' },
+        { given: 'Kyle Azriel', middle: 'P.', family: 'Aganinta' },
+        { given: 'Bea Margaret', middle: 'B.', family: 'Ganotisi' },
+        { given: 'John Benedict', middle: 'F.', family: 'Tuyay' },
+      ],
+      titleSentenceCase:
+        "Detection and scoring of inappropriate language in children's Android devices using Levenshtein algorithm",
+      year: 2026,
+      institution: 'FEU Institute of Technology',
+      location: 'Manila, Philippines',
+      type: 'B.S. thesis',
+      bibKey: 'ipil2026oversee',
+    },
   },
 
-  /** TODO: fill in once the APK is finalized */
+  /** OverSee APK facts — size measured from the 108,136,654-byte build */
   apkRequirements: {
     android: 'Android 11+',
-    size: '[APK_SIZE]',
-    version: '[VERSION]',
+    size: '103 MB',
+    version: '1.0',
   },
 
   /** Verified thesis facts — do not change without checking the paper */
@@ -94,7 +110,9 @@ export const siteConfig = {
     screenTrends: '/assets/screen-trends.png',
     screenFeed: '/assets/screen-feed.png',
     screenDetection: '/assets/screen-detection.png',
-    demoVideo: '/assets/demo.mp4',
     demoPoster: '/assets/demo-poster.jpg',
   },
+
+  /** Unlisted YouTube upload of the thesis demo walkthrough */
+  demoYoutubeId: 'J_BNlS_gKp8',
 } as const

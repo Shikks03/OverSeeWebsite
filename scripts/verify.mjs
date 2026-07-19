@@ -52,9 +52,55 @@ const scrollAndSettle = async (page, y, ms = 900) => {
     await page.screenshot({ path: `${OUT}/03-beat${i + 1}.png` })
   }
 
+  // Reverse the journey all the way back to Hero. The persistent phone must
+  // reclaim its right-side Hero slot instead of retaining the pipeline center.
+  await scrollAndSettle(page, 0, 1400)
+  const heroReturn = await page.evaluate(() => {
+    const phone = document.querySelector('.pointer-events-none.fixed.left-0.top-0')
+    const slot = document.querySelector('#hero [class*="w-[300px]"]')
+    if (!phone || !slot) throw new Error('Hero phone or Hero slot was not found')
+    const phoneRect = phone.getBoundingClientRect()
+    const slotRect = slot.getBoundingClientRect()
+    return {
+      positionDifference: Math.abs(
+        phoneRect.left + phoneRect.width / 2 - (slotRect.left + slotRect.width / 2),
+      ),
+      sizeDifference: Math.abs(phoneRect.width - slotRect.width),
+    }
+  })
+  console.log('HERO_PHONE_RETURN', JSON.stringify(heroReturn))
+  if (heroReturn.positionDifference > 2 || heroReturn.sizeDifference > 2) {
+    throw new Error(
+      `Hero phone returned ${heroReturn.positionDifference}px from its slot and ${heroReturn.sizeDifference}px from its original size`,
+    )
+  }
+
+  // A subsequent descent must still hand ownership back to the centered
+  // pipeline journey rather than preserving the Hero slot's position.
+  await scrollAndSettle(page, metrics.pipelineTop + 3600 * 0.5, 1400)
+  const pipelineReturn = await page.evaluate(() => {
+    const phone = document.querySelector('.pointer-events-none.fixed.left-0.top-0')
+    if (!phone) throw new Error('Persistent phone was not found')
+    const rect = phone.getBoundingClientRect()
+    return Math.abs(rect.left + rect.width / 2 - window.innerWidth / 2)
+  })
+  console.log('PIPELINE_PHONE_RETURN', pipelineReturn)
+  if (pipelineReturn > 2) {
+    throw new Error(`Pipeline phone remained ${pipelineReturn}px from the viewport center`)
+  }
+
   // privacy / dashboard handoff
   await scrollAndSettle(page, metrics.pipelineTop + 3600 + 900 + 400, 1300)
   await page.screenshot({ path: `${OUT}/04-privacy.png` })
+  const privacyShotWidth = await page.evaluate(() => {
+    const shot = document.querySelector('[data-privacy-shot]')
+    if (!shot) throw new Error('Privacy capture animation was not found')
+    return shot.getBoundingClientRect().width
+  })
+  console.log('PRIVACY_CAPTURE_WIDTH', privacyShotWidth)
+  if (privacyShotWidth < 220) {
+    throw new Error(`Privacy capture animation is only ${privacyShotWidth}px wide`)
+  }
   const dash = await page.evaluate(() => {
     const el = document.getElementById('dashboard')
     return el ? el.getBoundingClientRect().top + window.scrollY : -1
