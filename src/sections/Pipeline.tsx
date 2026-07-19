@@ -65,7 +65,7 @@ export function Pipeline() {
           anticipatePin: 1,
           invalidateOnRefresh: true,
           snap: {
-            snapTo: [0, 0.2, 0.46, 0.74, 0.98],
+            snapTo: [0, 0.18, 0.43, 0.7, 0.97],
             duration: { min: 0.15, max: 0.5 },
             delay: 0.05,
             ease: 'power1.inOut',
@@ -83,7 +83,7 @@ export function Pipeline() {
 
       const caption = (i: number, at: number) => {
         tl.to(captions[i], { autoAlpha: 1, y: 0, duration: 0.35 }, at)
-        if (i < 3) tl.to(captions[i], { autoAlpha: 0, y: -14, duration: 0.3 }, at + 1.1)
+        if (i < 3) tl.to(captions[i], { autoAlpha: 0, y: -14, duration: 0.3 }, at + 1.3)
       }
 
       // ── Beat 1 · Capture (0 – 1.5) ──
@@ -113,10 +113,10 @@ export function Pipeline() {
       tl.to([one('.pp-feed'), one('.pp-sheet')], { autoAlpha: 0, duration: 0.3 }, 3)
       tl.to(q('.pp-box'), { autoAlpha: 0, duration: 0.2 }, 3)
       tl.to(one('.pp-match'), { autoAlpha: 1, duration: 0.3 }, 3.15)
-      tl.to(one('.pp-clean'), { autoAlpha: 1, x: 0, duration: 0.35, ease: 'power2.out' }, 3.45)
-      tl.to(one('.pp-connector'), { strokeDashoffset: 0, duration: 0.4 }, 3.65)
-      tl.to(one('.pp-edit'), { autoAlpha: 1, duration: 0.25 }, 3.85)
-      tl.to(one('.pp-matchtag'), { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'power2.out' }, 4.05)
+      tl.to(one('.pp-clean'), { autoAlpha: 1, x: 0, duration: 0.35, ease: 'power2.out' }, 3.3)
+      tl.to(one('.pp-connector'), { strokeDashoffset: 0, duration: 0.4 }, 3.45)
+      tl.to(one('.pp-edit'), { autoAlpha: 1, duration: 0.25 }, 3.6)
+      tl.to(one('.pp-matchtag'), { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'power2.out' }, 3.8)
       // hold to 4.5
 
       // ── Beat 4 · Score (4.5 – 6) ──
