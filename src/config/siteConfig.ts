@@ -94,7 +94,9 @@ export const siteConfig = {
     screenTrends: '/assets/screen-trends.png',
     screenFeed: '/assets/screen-feed.png',
     screenDetection: '/assets/screen-detection.png',
-    demoVideo: '/assets/demo.mp4',
     demoPoster: '/assets/demo-poster.jpg',
   },
+
+  /** Unlisted YouTube upload of the thesis demo walkthrough */
+  demoYoutubeId: 'J_BNlS_gKp8',
 } as const

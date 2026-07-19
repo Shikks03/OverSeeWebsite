@@ -9,9 +9,9 @@ import { EASE, REVEAL_Y } from '../motion/eases'
 type PosterState = 'loading' | 'ready' | 'missing'
 
 /**
- * Click-to-play video strip.
- * Three states: idle (poster + play button), playing (native video), missing (clean placeholder).
- * Assets are optional — renders a quiet placeholder if demo.mp4 / demo-poster.jpg are absent.
+ * Click-to-play video strip (YouTube facade pattern).
+ * Three states: idle (poster + play button), playing (youtube-nocookie iframe), missing (clean placeholder).
+ * The iframe only mounts after a click, so the page never pays YouTube's embed weight up front.
  */
 export function DemoVideo() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -20,7 +20,6 @@ export function DemoVideo() {
 
   const [posterState, setPosterState] = useState<PosterState>('loading')
   const [playing, setPlaying] = useState(false)
-  const [videoError, setVideoError] = useState(false)
 
   // Preflight the poster with an Image() load check — avoids ever rendering a broken <img>.
   useEffect(() => {
@@ -50,8 +49,8 @@ export function DemoVideo() {
   )
 
   // Determine the visual state
-  const assetsOK = posterState === 'ready' && !videoError
-  const isPlaceholder = posterState === 'missing' || videoError
+  const assetsOK = posterState === 'ready'
+  const isPlaceholder = posterState === 'missing'
 
   return (
     <section
@@ -74,12 +73,12 @@ export function DemoVideo() {
           className="mt-10 overflow-hidden rounded-3xl border border-hairline shadow-[0_24px_60px_-30px_rgba(28,43,51,0.28)]"
           style={{ aspectRatio: '16 / 9' }}
         >
-          {/* ── Placeholder (assets absent) ──────────────────────────── */}
+          {/* ── Placeholder (poster asset absent) ────────────────────── */}
           {isPlaceholder && (
             <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-cream-warm">
               <Clapperboard className="h-8 w-8 text-ink-soft" aria-hidden />
               <span className="text-sm font-medium tracking-wide text-ink-soft">
-                demo video — drop demo.mp4 in /public/assets
+                demo video — drop demo-poster.jpg in /public/assets
               </span>
             </div>
           )}
@@ -121,17 +120,14 @@ export function DemoVideo() {
             </button>
           )}
 
-          {/* ── Playing (native video element) ───────────────────────── */}
+          {/* ── Playing (YouTube iframe, mounted only after click) ───── */}
           {assetsOK && playing && (
-            <video
-              src={siteConfig.assets.demoVideo}
-              poster={siteConfig.assets.demoPoster}
-              controls
-              autoPlay
-              playsInline
-              preload="none"
-              onError={() => setVideoError(true)}
-              className="h-full w-full object-cover"
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${siteConfig.demoYoutubeId}?autoplay=1&rel=0&modestbranding=1`}
+              title="OverSee demo video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="h-full w-full"
             />
           )}
         </div>
